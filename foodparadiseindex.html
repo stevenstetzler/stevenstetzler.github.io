@@ -1,0 +1,902 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Vijayalakshmi Food Paradise</title>
+
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@600;700;800&display=swap" rel="stylesheet">
+
+<style>
+:root {
+    --dark: #20130f;
+    --cream: #fff8ef;
+    --orange: #e85b24;
+    --gold: #f4b544;
+    --muted: #78675d;
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--cream);
+    color: var(--dark);
+}
+
+/* HEADER */
+
+header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 20px 7%;
+    background: #fffaf5;
+    position: sticky;
+    top: 0;
+    z-index: 20;
+    box-shadow: 0 4px 20px #26140d0a;
+}
+
+.logo {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.5rem;
+    font-weight: 800;
+}
+
+.logo span {
+    color: var(--orange);
+}
+
+nav {
+    display: flex;
+    gap: 28px;
+    align-items: center;
+}
+
+nav a {
+    color: var(--dark);
+    text-decoration: none;
+    font-weight: 600;
+}
+
+nav a:hover {
+    color: var(--orange);
+}
+
+.btn {
+    display: inline-block;
+    background: var(--orange);
+    color: white;
+    text-decoration: none;
+    padding: 13px 22px;
+    border-radius: 30px;
+    font-weight: 700;
+    border: 0;
+    cursor: pointer;
+    transition: .2s;
+}
+
+.btn:hover {
+    background: #c94414;
+    transform: translateY(-2px);
+}
+
+/* HERO SECTION */
+
+.hero {
+    min-height: 590px;
+    padding: 70px 7%;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    align-items: center;
+    gap: 40px;
+    background: radial-gradient(circle at 85% 20%, #ffe0a4 0, transparent 35%),
+                linear-gradient(120deg, #fff8ef, #ffedda);
+}
+
+.eyebrow {
+    color: var(--orange);
+    font-weight: 800;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    font-size: .8rem;
+    margin-bottom: 18px;
+}
+
+.hero h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(2.8rem, 5vw, 5rem);
+    line-height: 1.05;
+    margin-bottom: 22px;
+}
+
+.hero h1 em {
+    color: var(--orange);
+    font-style: normal;
+}
+
+.hero p {
+    color: var(--muted);
+    font-size: 1.08rem;
+    line-height: 1.8;
+    max-width: 510px;
+    margin-bottom: 30px;
+}
+
+.hero-image {
+    height: 460px;
+    border-radius: 28px;
+    overflow: hidden;
+    box-shadow: 0 24px 55px #7b3d1d30;
+    position: relative;
+}
+
+.hero-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.floating {
+    position: absolute;
+    bottom: 22px;
+    left: 22px;
+    background: #fffaf3;
+    padding: 15px 20px;
+    border-radius: 16px;
+    font-weight: 700;
+    box-shadow: 0 8px 25px #0002;
+}
+
+.floating small {
+    display: block;
+    color: var(--muted);
+    font-weight: 500;
+    margin-top: 3px;
+}
+
+/* COMMON SECTIONS */
+
+section {
+    padding: 75px 7%;
+}
+
+.section-head {
+    text-align: center;
+    margin-bottom: 38px;
+}
+
+.section-head .eyebrow {
+    margin-bottom: 10px;
+}
+
+.section-head h2 {
+    font: 700 clamp(2rem, 3.5vw, 3rem) 'Playfair Display', serif;
+}
+
+.section-head p {
+    color: var(--muted);
+    margin-top: 12px;
+}
+
+/* MENU FILTERS */
+
+.categories {
+    display: flex;
+    justify-content: center;
+    gap: 12px;
+    flex-wrap: wrap;
+    margin-bottom: 35px;
+}
+
+.cat {
+    border: 1px solid #ead9c9;
+    background: #fff;
+    border-radius: 25px;
+    padding: 10px 18px;
+    cursor: pointer;
+    font-weight: 700;
+    color: var(--muted);
+}
+
+.cat.active,
+.cat:hover {
+    background: var(--dark);
+    color: white;
+    border-color: var(--dark);
+}
+
+/* FOOD CARDS */
+
+.menu-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 24px;
+}
+
+.food-card {
+    background: white;
+    border-radius: 20px;
+    overflow: hidden;
+    box-shadow: 0 10px 28px #381c0d0b;
+    transition: .25s;
+}
+
+.food-card:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 16px 35px #381c0d17;
+}
+
+.food-card img {
+    height: 220px;
+    width: 100%;
+    object-fit: cover;
+}
+
+.food-info {
+    padding: 20px;
+}
+
+.food-info h3 {
+    font: 700 1.25rem 'Playfair Display', serif;
+}
+
+.food-info p {
+    color: var(--muted);
+    font-size: .9rem;
+    line-height: 1.5;
+    margin: 9px 0 18px;
+    min-height: 40px;
+}
+
+.price-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.price {
+    font-size: 1.15rem;
+    font-weight: 800;
+    color: var(--orange);
+}
+
+.add {
+    width: 36px;
+    height: 36px;
+    border: 0;
+    border-radius: 50%;
+    background: #fff0e6;
+    color: var(--orange);
+    font-size: 1.3rem;
+    font-weight: 800;
+    cursor: pointer;
+}
+
+.add:hover {
+    background: var(--orange);
+    color: white;
+}
+
+/* ABOUT SECTION */
+
+.special {
+    background: var(--dark);
+    color: white;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    align-items: center;
+    gap: 50px;
+}
+
+.special img {
+    width: 100%;
+    height: 380px;
+    object-fit: cover;
+    border-radius: 24px;
+}
+
+.special h2 {
+    font: 700 clamp(2rem, 4vw, 3.4rem) 'Playfair Display', serif;
+    margin: 12px 0 20px;
+}
+
+.special p {
+    color: #d5c3b7;
+    line-height: 1.8;
+    margin-bottom: 25px;
+}
+
+.special .eyebrow {
+    color: var(--gold);
+}
+
+/* FEATURES */
+
+.features {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+}
+
+.feature {
+    padding: 28px;
+    background: white;
+    border-radius: 18px;
+    text-align: center;
+}
+
+.feature .emoji {
+    font-size: 2rem;
+}
+
+.feature h3 {
+    margin: 12px 0 8px;
+    font: 700 1.2rem 'Playfair Display', serif;
+}
+
+.feature p {
+    color: var(--muted);
+    font-size: .9rem;
+    line-height: 1.6;
+}
+
+/* CONTACT */
+
+.contact {
+    background: #f5e5d5;
+    text-align: center;
+}
+
+.contact h2 {
+    font: 700 2.7rem 'Playfair Display', serif;
+    margin-bottom: 12px;
+}
+
+.contact p {
+    color: var(--muted);
+    margin-bottom: 25px;
+}
+
+/* FOOTER */
+
+footer {
+    background: #160d09;
+    color: #d9c8bb;
+    padding: 30px 7%;
+    display: flex;
+    justify-content: space-between;
+    gap: 15px;
+    flex-wrap: wrap;
+    font-size: .9rem;
+}
+
+footer strong {
+    color: white;
+}
+
+/* ADD TO ORDER MESSAGE */
+
+.cart-note {
+    position: fixed;
+    right: 20px;
+    bottom: 20px;
+    background: #304d36;
+    color: white;
+    padding: 15px 20px;
+    border-radius: 14px;
+    box-shadow: 0 8px 25px #0002;
+    display: none;
+    z-index: 30;
+}
+
+/* TABLET RESPONSIVE */
+
+@media(max-width:850px) {
+    nav {
+        gap: 13px;
+    }
+
+    nav a {
+        font-size: .8rem;
+    }
+
+    .hero {
+        grid-template-columns: 1fr;
+        padding-top: 45px;
+    }
+
+    .hero-image {
+        height: 350px;
+    }
+
+    .menu-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .special {
+        grid-template-columns: 1fr;
+    }
+
+    .special img {
+        height: 300px;
+    }
+}
+
+/* MOBILE RESPONSIVE */
+
+@media(max-width:580px) {
+    header {
+        padding: 16px 5%;
+        flex-wrap: wrap;
+        gap: 12px;
+    }
+
+    .logo {
+        font-size: 1.2rem;
+    }
+
+    nav {
+        width: 100%;
+        justify-content: space-between;
+        gap: 8px;
+    }
+
+    nav a {
+        font-size: .75rem;
+    }
+
+    .hero,
+    section {
+        padding: 48px 5%;
+    }
+
+    .hero-image {
+        height: 280px;
+    }
+
+    .menu-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .food-card img {
+        height: 230px;
+    }
+
+    .features {
+        grid-template-columns: 1fr;
+    }
+
+    .special {
+        padding: 48px 5%;
+    }
+
+    .section-head {
+        margin-bottom: 25px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <div class="logo">
+        Vijayalakshmi <span>Food Paradise</span>
+    </div>
+
+    <nav>
+        <a href="#home">Home</a>
+        <a href="#menu">Our Menu</a>
+        <a href="#about">About</a>
+        <a href="#contact">Contact</a>
+        <a class="btn" href="#menu">Explore Menu</a>
+    </nav>
+</header>
+
+<main>
+
+<!-- HOME -->
+
+<section class="hero" id="home">
+
+    <div>
+        <div class="eyebrow">
+            Fresh • Flavorful • Made with love
+        </div>
+
+        <h1>
+            Good food.<br>
+            <em>Great moments.</em>
+        </h1>
+
+        <p>
+            Welcome to Vijayalakshmi Food Paradise —
+            your happy place for irresistible biryani,
+            crispy chicken, comforting meals and delicious
+            desserts. Every bite is made to bring a little
+            joy to your day.
+        </p>
+
+        <a class="btn" href="#menu">
+            Discover Our Menu →
+        </a>
+    </div>
+
+    <div class="hero-image">
+        <img
+            src="https://images.unsplash.com/photo-1563379091339-03246963d96c?auto=format&fit=crop&w=1200&q=85"
+            alt="Delicious restaurant food"
+            onerror="this.src='https://images.unsplash.com/photo-1565299624946-b28f40a0ae38?auto=format&fit=crop&w=1200&q=85'">
+
+        <div class="floating">
+            ⭐ Customer favorite
+            <small>Flavor you’ll remember</small>
+        </div>
+    </div>
+
+</section>
+
+<!-- MENU -->
+
+<section id="menu">
+
+    <div class="section-head">
+        <div class="eyebrow">Something for every craving</div>
+
+        <h2>Explore Our Delicious Menu</h2>
+
+        <p>
+            Freshly prepared favorites, served with
+            a whole lot of flavor.
+        </p>
+    </div>
+
+    <div class="categories">
+        <button class="cat active" data-filter="all">All Items</button>
+        <button class="cat" data-filter="main">Main Course</button>
+        <button class="cat" data-filter="snack">Starters</button>
+        <button class="cat" data-filter="pasta">Pasta & Noodles</button>
+        <button class="cat" data-filter="dessert">Desserts</button>
+        <button class="cat" data-filter="drink">Drinks & Ice Cream</button>
+    </div>
+
+    <div class="menu-grid" id="foodGrid"></div>
+
+</section>
+
+<!-- ABOUT -->
+
+<section class="special" id="about">
+
+    <img
+        src="https://images.unsplash.com/photo-1603894584373-5ac82b2ae398?auto=format&fit=crop&w=1000&q=85"
+        alt="Indian chicken curry">
+
+    <div>
+        <div class="eyebrow">Our passion, on every plate</div>
+
+        <h2>Food that feels like a celebration.</h2>
+
+        <p>
+            At Vijayalakshmi Food Paradise, we believe
+            great food brings people together.
+            From aromatic spices and satisfying meals
+            to sweet treats and chilled shakes, we serve
+            a menu designed for every mood and moment.
+        </p>
+
+        <a href="#menu" class="btn">
+            Find your favorite
+        </a>
+    </div>
+
+</section>
+
+<!-- WHY US -->
+
+<section>
+
+    <div class="section-head">
+        <div class="eyebrow">Why guests love us</div>
+        <h2>A little extra goodness</h2>
+    </div>
+
+    <div class="features">
+
+        <div class="feature">
+            <div class="emoji">🍳</div>
+            <h3>Made Fresh</h3>
+            <p>
+                Prepared with care and served with
+                delicious flavor in every bite.
+            </p>
+        </div>
+
+        <div class="feature">
+            <div class="emoji">❤️</div>
+            <h3>Made with Love</h3>
+            <p>
+                Warm hospitality and satisfying food
+                for family and friends.
+            </p>
+        </div>
+
+        <div class="feature">
+            <div class="emoji">🍰</div>
+            <h3>Sweet Finish</h3>
+            <p>
+                Delightful cakes, desserts, shakes
+                and ice creams for your cravings.
+            </p>
+        </div>
+
+    </div>
+
+</section>
+
+<!-- CONTACT -->
+
+<section class="contact" id="contact">
+
+    <div class="eyebrow">Come hungry, leave happy</div>
+
+    <h2>Let’s make your day delicious.</h2>
+
+    <p>
+        Order your favorites on WhatsApp or follow us
+        on Instagram for food updates, offers and
+        delicious moments.
+    </p>
+
+    <div style="display:flex;gap:14px;justify-content:center;flex-wrap:wrap">
+
+        <a class="btn"
+           href="https://wa.me/91YOURNUMBER"
+           target="_blank"
+           rel="noopener">
+            Order Us on WhatsApp ↗
+        </a>
+
+        <a class="btn"
+           style="background:#7041a6"
+           href="https://www.instagram.com/YOURPAGE/"
+           target="_blank"
+           rel="noopener">
+            Visit Our Instagram Page ↗
+        </a>
+
+    </div>
+
+    <p style="font-size:.82rem;margin-top:18px">
+        Replace YOURNUMBER with your WhatsApp number
+        (including country code) and YOURPAGE with
+        your Instagram username.
+    </p>
+
+</section>
+
+</main>
+
+<!-- FOOTER -->
+
+<footer>
+
+    <div>
+        <strong>Vijayalakshmi Food Paradise</strong>
+        <br>
+        Good food. Great moments.
+    </div>
+
+    <div>
+        Menu prices are sample prices in INR.
+        Update them before publishing.
+        <br>
+        © 2026 Vijayalakshmi Food Paradise
+    </div>
+
+</footer>
+
+<div class="cart-note" id="cartNote">
+    Added to your order list!
+</div>
+
+<!-- JAVASCRIPT FOOD MENU -->
+
+<script>
+
+const items = [
+
+    [
+        "Chicken Biryani",
+        "main",
+        "Aromatic basmati rice, tender chicken and signature spices.",
+        "₹249",
+        "https://images.unsplash.com/photo-1563379091339-03246963d96c?auto=format&fit=crop&w=700&q=80"
+    ],
+
+    [
+        "Hyderabadi Dum Biryani",
+        "main",
+        "Slow-cooked dum style with rich aroma and flavor.",
+        "₹279",
+        "https://images.unsplash.com/photo-1589302168068-964664d93dc0?auto=format&fit=crop&w=700&q=80"
+    ],
+
+    [
+        "Chicken Fry",
+        "snack",
+        "Crispy, spicy chicken bites with a golden crunch.",
+        "₹199",
+        "https://images.unsplash.com/photo-1626082927389-6cd097cdc6ec?auto=format&fit=crop&w=700&q=80"
+    ],
+
+    [
+        "Chicken Curry",
+        "main",
+        "Homestyle chicken curry in a rich, flavorful gravy.",
+        "₹229",
+        "https://images.unsplash.com/photo-1603894584373-5ac82b2ae398?auto=format&fit=crop&w=700&q=80"
+    ],
+
+    [
+        "Veg Hakka Noodles",
+        "pasta",
+        "Wok-tossed noodles with fresh vegetables and sauces.",
+        "₹159",
+        "https://images.unsplash.com/photo-1569718212165-3a8278d5f624?auto=format&fit=crop&w=700&q=80"
+    ],
+
+    [
+        "Creamy Chicken Pasta",
+        "pasta",
+        "Creamy sauce, herbs and tender chicken in every forkful.",
+        "₹219",
+        "https://images.unsplash.com/photo-1473093295043-cdd812d0e601?auto=format&fit=crop&w=700&q=80"
+    ],
+
+    [
+        "Chocolate Cake",
+        "dessert",
+        "Soft, rich chocolate layers topped with chocolate cream.",
+        "₹129",
+        "https://images.unsplash.com/photo-1578985545062-69928b1d9587?auto=format&fit=crop&w=700&q=80"
+    ],
+
+    [
+        "Brownie Sundae",
+        "dessert",
+        "Warm chocolate brownie with a scoop of creamy ice cream.",
+        "₹149",
+        "https://images.unsplash.com/photo-1563805042-7684c019e1cb?auto=format&fit=crop&w=700&q=80"
+    ],
+
+    [
+        "Vanilla Ice Cream",
+        "drink",
+        "Classic creamy scoops served in a glass bowl.",
+        "₹89",
+        "https://images.unsplash.com/photo-1563805042-7684c019e1cb?auto=format&fit=crop&w=700&q=80"
+    ],
+
+    [
+        "Chocolate Milkshake",
+        "drink",
+        "Thick chocolate shake topped with a delicious swirl.",
+        "₹139",
+        "https://images.unsplash.com/photo-1572490122747-3968b75cc699?auto=format&fit=crop&w=700&q=80"
+    ],
+
+    [
+        "Strawberry Milkshake",
+        "drink",
+        "Sweet, chilled strawberry shake in a tall glass.",
+        "₹139",
+        "https://images.unsplash.com/photo-1553530666-ba11a7da3888?auto=format&fit=crop&w=700&q=80"
+    ],
+
+    [
+        "Chicken 65",
+        "snack",
+        "Spicy, crispy chicken bites with curry leaves.",
+        "₹189",
+        "https://images.unsplash.com/photo-1562967914-608f82629710?auto=format&fit=crop&w=700&q=80"
+    ]
+
+];
+
+const grid = document.getElementById('foodGrid');
+
+function render(filter = 'all') {
+
+    grid.innerHTML = '';
+
+    items
+    .filter(x => filter === 'all' || x[1] === filter)
+    .forEach(x => {
+
+        let card = document.createElement('article');
+
+        card.className = 'food-card';
+
+        card.innerHTML = `
+            <img
+                src="${x[4]}"
+                alt="${x[0]}"
+                loading="lazy"
+                onerror="this.src='https://images.unsplash.com/photo-1546069901-ba9599a7e63c?auto=format&fit=crop&w=700&q=80'">
+
+            <div class="food-info">
+
+                <h3>${x[0]}</h3>
+
+                <p>${x[2]}</p>
+
+                <div class="price-row">
+
+                    <span class="price">${x[3]}</span>
+
+                    <button class="add"
+                    aria-label="Add ${x[0]} to order">
+                    +
+                    </button>
+
+                </div>
+
+            </div>
+        `;
+
+        card.querySelector('.add').onclick = () => {
+
+            let note = document.getElementById('cartNote');
+
+            note.textContent = x[0] + ' added to your order list!';
+
+            note.style.display = 'block';
+
+            setTimeout(() => {
+                note.style.display = 'none';
+            }, 2200);
+
+        };
+
+        grid.appendChild(card);
+
+    });
+
+}
+
+/* MENU CATEGORY FILTER */
+
+document.querySelectorAll('.cat').forEach(button => {
+
+    button.onclick = () => {
+
+        document.querySelectorAll('.cat').forEach(item => {
+            item.classList.remove('active');
+        });
+
+        button.classList.add('active');
+
+        render(button.dataset.filter);
+
+    };
+
+});
+
+render();
+
+</script>
+
+</body>
+</html>
